@@ -5,6 +5,12 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 
+/**
+ * Classe que representa um alerta emitido de um motor que contém um identificador ID,
+ * um motor ligado a ele, a data da criação do alerta, o tipo da anomalia, a criticidade,
+ * uma descrição do alerta e um status de resolução
+ */
+
 @Entity
 @Table(name = "alertas_motores")
 @Getter

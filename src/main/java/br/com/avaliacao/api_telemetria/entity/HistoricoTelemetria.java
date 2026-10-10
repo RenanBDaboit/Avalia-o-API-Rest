@@ -6,6 +6,12 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Classe que representa a telemetria feita em um motor que contém um identificador ID, um motor ligado a ele,
+ * a data e a hora da realização da telemetria, a temperatura medida da carcaça do motor, o RPM do motor no momento da medição e
+ * a vibração do motor
+ */
+
 @Entity
 @Table(name = "historico_telemetria")
 @Getter

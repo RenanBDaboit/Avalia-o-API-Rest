@@ -6,8 +6,22 @@ import br.com.avaliacao.api_telemetria.entity.Motor;
 import br.com.avaliacao.api_telemetria.entity.Setor;
 import org.springframework.stereotype.Component;
 
+/**
+ * Classe responsável pela conversão de DTO de requisição para objeto Motor e de
+ * objeto Motor para DTO de resposta
+ */
+
 @Component
 public class MotorMapper {
+
+    /**
+     * Converte DTO de requisição para objeto Motor
+     *
+     * @param dto DTO de requisição
+     * @param setor Setor do Motor
+     * @return Objeto Motor
+     */
+
     public Motor toEntity(MotorRequestDTO dto, Setor setor) {
         if (dto == null) {
             return null;
@@ -24,6 +38,13 @@ public class MotorMapper {
                 .statusAtual(dto.statusAtual() != null ? dto.statusAtual() : "Operando")
                 .build();
     }
+
+    /**
+     * Converte um objeto Motor para um DTO de resposta
+     *
+     * @param entity Objeto Motor
+     * @return DTO de resposta
+     */
 
     public MotorResponseDTO toDTO(Motor entity) {
         if (entity == null) {

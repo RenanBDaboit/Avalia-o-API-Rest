@@ -4,6 +4,11 @@ import br.com.avaliacao.api_telemetria.entity.Setor;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+/**
+ * Interface que representa a tabela setores do banco de dados, serve para ser possível
+ * modificar e receber os dados dos setores vindos do banco
+ */
+
 @Repository
 public interface SetorRepository extends JpaRepository<Setor, Integer> {
     boolean existsByNomeIgnoreCase(String nome);

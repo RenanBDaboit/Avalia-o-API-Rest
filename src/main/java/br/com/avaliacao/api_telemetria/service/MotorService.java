@@ -14,6 +14,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Classe de motores destinada para aplicar as regras de negócio e usar métodos do repository para modificar ou puxar dados
+ * do banco, usando o mapper para fazer a conversão de DTO para objeto Motor e vice-versa
+ */
+
 @Service
 public class MotorService {
     private final MotorRepository motorRepository;
@@ -25,6 +30,14 @@ public class MotorService {
         this.setorRepository = setorRepository;
         this.motorMapper = motorMapper;
     }
+
+    /**
+     * Verifica se há um motor e um setor com os IDs informados no DTO para então transformar o DTO de requisição para um
+     * objeto Motor usando mapper, salva no baco de dados e retorna o motor criado tranformado em um DTO de resposta
+     *
+     * @param dto DTO de requisição com os atributos para criar um motor
+     * @return DTO de resposta do motor já criado e adicionado no banco
+     */
 
     @Transactional
     public MotorResponseDTO criar(MotorRequestDTO dto) {
@@ -38,11 +51,25 @@ public class MotorService {
         return motorMapper.toDTO(motorRepository.save(motor));
     }
 
+    /**
+     * Retorna todos os motores cadastrados no banco em DTOs de resposta em um objeto Pageable
+     *
+     * @param pageable Objeto Pageable para receber todos os motores
+     * @return Objeto Page do tipo MotorResponseDTO com os motores
+     */
+
     @Transactional(readOnly = true)
     public Page<MotorResponseDTO> listarTodos(Pageable pageable) {
         return motorRepository.findAll(pageable)
                 .map(motorMapper::toDTO);
     }
+
+    /**
+     * Retorna o motor cadastrado no banco com ID indicado como parâmetro em um DTO de resposta
+     *
+     * @param id ID do motor para busca
+     * @return DTO de resposta do motor encontrado
+     */
 
     @Transactional(readOnly = true)
     public MotorResponseDTO buscarPorId(Integer id) {
@@ -51,12 +78,28 @@ public class MotorService {
                 .orElseThrow(() -> new EntityNotFoundException("Motor não encontrado para o ID: " + id));
     }
 
+    /**
+     * Retorna o motor cadastrado no banco com código do ativo indicado como parâmetro em um DTO de resposta
+     *
+     * @param codigoAtivo Código do ativo para busca
+     * @return DTO de resposta do motor encontrado
+     */
+
     @Transactional(readOnly = true)
     public MotorResponseDTO buscarPorCodigoAtivo(String codigoAtivo) {
         return motorRepository.findByCodigoAtivo(codigoAtivo)
                 .map(motorMapper::toDTO)
                 .orElseThrow(() -> new EntityNotFoundException("Motor não encontrado para o código: " + codigoAtivo));
     }
+
+    /**
+     * Verifica se há o motor indicado pelo ID nos parâmetros, para então alterar os atributos
+     * dele para os atributos recebidos no DTO nos parâmetros e depois retornar um DTO de resposta do motor atualizado
+     *
+     * @param id ID do motor para atualizar
+     * @param dto DTO dos atributos para atualizar
+     * @return DTO de resposta do motor atualizado
+     */
 
     @Transactional
     public MotorResponseDTO atualizar(Integer id, MotorRequestDTO dto) {
@@ -83,6 +126,15 @@ public class MotorService {
         return motorMapper.toDTO(motorRepository.save(motor));
     }
 
+    /**
+     * Verifica se há o motor indicado pelo ID como parâmetro, para então alterar o status
+     * dele para o status recebido no DTO nos parâmetros e depois retornar um DTO de resposta do motor atualizado
+     *
+     * @param id ID do motor para atualizar o status
+     * @param dto DTO do status para atualizar
+     * @return DTO de resposta do motor atualizado
+     */
+
     @Transactional
     public MotorResponseDTO atualizarStatus(Integer id, MotorStatusUpdateDTO dto) {
         Motor motor = motorRepository.findById(id)
@@ -91,6 +143,13 @@ public class MotorService {
         motor.setStatusAtual(dto.statusAtual());
         return motorMapper.toDTO(motorRepository.save(motor));
     }
+
+    /**
+     * Busca o setor pelo ID como parâmetro e retorna ele para métodos que utilizam ele
+     *
+     * @param setorId ID do setor para busca
+     * @return Setor encontrado
+     */
 
     private Setor buscarSetorSeInformado(Integer setorId) {
         if (setorId == null) {

@@ -6,8 +6,21 @@ import br.com.avaliacao.api_telemetria.entity.HistoricoTelemetria;
 import br.com.avaliacao.api_telemetria.entity.Motor;
 import org.springframework.stereotype.Component;
 
+/**
+ * Classe responsável pela conversão de DTO de requisição para objeto HistoricoTelemetria e de
+ * objeto HistoricoTelemetria para DTO de resposta
+ */
+
 @Component
 public class TelemetriaMapper {
+
+    /**
+     * Converte DTO de requisição para objeto HistoricoTelemetria
+     *
+     * @param dto DTO de requisição
+     * @return Objeto HistoricoTelemetria
+     */
+
     public HistoricoTelemetria toEntity(TelemetriaRequestDTO dto, Motor motor) {
         if (dto == null) {
             return null;
@@ -20,6 +33,13 @@ public class TelemetriaMapper {
                 .vibracaoGlobal(dto.vibracaoGlobal())
                 .build();
     }
+
+    /**
+     * Converte um objeto HistoricoTelemetria para um DTO de resposta
+     *
+     * @param entity Objeto HistoricoTelemetria
+     * @return DTO de resposta
+     */
 
     public TelemetriaResponseDTO toDTO(HistoricoTelemetria entity) {
         if (entity == null) {

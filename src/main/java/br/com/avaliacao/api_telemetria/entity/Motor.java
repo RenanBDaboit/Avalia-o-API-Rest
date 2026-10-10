@@ -5,6 +5,11 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/**
+ * Classe que representa um motor que contém um identificador ID, um setor ligado a ele, o código do ativo,
+ * o fabricante, o modelo, a potência em Kw, o RPM nominal, a data da instalação do motor e o status atual dele
+ */
+
 @Entity
 @Table(name = "motores")
 @Getter

@@ -5,6 +5,16 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.LocalDateTime;
 import java.util.Map;
 
+/**
+ * Record do DTO de resposta de um erro
+ *
+ * @param timestamp Data e hora do erro
+ * @param status Status HTTP do erro
+ * @param error Mensagem do erro
+ * @param message Mensagem personalizada do erro
+ * @param fieldErrors Local do erro
+ */
+
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ErrorResponseDTO(
         LocalDateTime timestamp,

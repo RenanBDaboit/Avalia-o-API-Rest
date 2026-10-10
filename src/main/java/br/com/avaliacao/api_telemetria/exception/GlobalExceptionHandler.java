@@ -15,6 +15,14 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    /**
+     * Excessão personalizada para quando uma entidade não for encontrada
+     *
+     * @param ex Objeto EntityNotFoundException
+     * @return Status 404 e mensagem "Recurso Não Encontrado"
+     */
+
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<ErrorResponseDTO> handleNotFound(EntityNotFoundException ex) {
         ErrorResponseDTO error = new ErrorResponseDTO(
@@ -25,6 +33,13 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
+    /**
+     * Excessão personalizada para quando uma regra de negócio for violada
+     *
+     * @param ex Objeto IllegalArgumentException
+     * @return Status 400 e mensagem "Regra de Negócio Violada"
+     */
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponseDTO> handleIllegalArgument(IllegalArgumentException ex) {
         ErrorResponseDTO error = new ErrorResponseDTO(
@@ -34,6 +49,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
+
+    /**
+     * Excessão personalizada para quando der algum erro de validação
+     *
+     * @param ex Objeto MethodArgumentNotValidException
+     * @return Status 400 e mensagem "Um ou mais campos da requisição são inválidos."
+     */
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponseDTO> handleValidationErrors(MethodArgumentNotValidException ex) {
@@ -50,6 +72,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
+
+    /**
+     * Excessão personalizada para quando der algum erro no servidor
+     *
+     * @param ex Objeto Exception
+     * @return Status 500 e mensagem "Ocorreu um erro inesperado no servidor."
+     */
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDTO> handleGenericException(Exception ex) {
